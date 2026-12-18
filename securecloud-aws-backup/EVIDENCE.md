@@ -1,53 +1,63 @@
-# Evidence and verification tracker
+# Evidence and Verification Tracker
 
-This file separates observed evidence from outstanding tests. Update it only when new console or CLI output confirms a result. Do not include raw credentials, session tokens, MFA codes, or unredacted account-specific logs.
+This document records the implementation and testing evidence for SecureCloud – Secure S3 Storage, Automated Backup & Security Monitoring.
 
-## Verified from project screenshots / CLI output
+## 1. Verified Implementation and Testing
 
 | Area | Evidence observed | Status |
 |---|---|---|
-| IAM role | `SecureCloud-Backup-Role` exists; trust permits `securecloud-operator` to assume it | Configured |
-| IAM user | Console access and MFA enabled; scoped AssumeRole policy attached | Configured |
-| STS | `aws sts get-caller-identity` returned an assumed-role ARN for the expected role | Tested |
-| S3 bucket | Existing bucket successfully imported into Terraform | Verified |
-| S3 versioning | Terraform import and state inspection; enabled = true | Verified |
-| S3 default encryption | Terraform state showed AES256 and Bucket Key enabled | Verified |
-| Public access block | CLI returned all four public-access-block flags as true | Verified |
-| Object ownership | CLI returned `BucketOwnerEnforced` | Verified |
-| Terraform | `terraform fmt` and `terraform validate` succeeded | Verified |
-| Terraform plan | Saved plan showed no changes against imported resources | Verified |
-| CloudTrail | Trail and CloudWatch log integration configured; event records were previously inspected | Configured / event evidence observed |
-| CloudWatch deletion filter | Filter pattern matches S3 `DeleteObject` events | Configured |
-| CloudWatch alarm | Threshold and SNS alarm action configured | Configured |
-| SNS email subscription | Subscription status shown as Confirmed | Verified |
+| IAM role | `SecureCloud-Backup-Role` created with trust allowing `securecloud-operator` to assume it | Configured |
+| IAM user | Console access, MFA and scoped AssumeRole policy | Configured |
+| STS authentication | Successful `get-caller-identity` and AssumeRole operations | Tested |
+| S3 bucket | Existing bucket imported into Terraform state | Verified |
+| S3 versioning | Enabled and represented in Terraform state | Verified |
+| S3 encryption | SSE-S3 AES256 with Bucket Key enabled | Verified |
+| Public access block | All four public access block settings enabled | Verified |
+| Object ownership | `BucketOwnerEnforced` | Verified |
+| Terraform | Formatting, initialization and validation successful | Verified |
+| Terraform state | Five S3 resources imported into original workspace | Verified |
+| Terraform plan | Saved plan reported no infrastructure changes | Verified |
+| CloudTrail | Trail and CloudWatch Logs integration configured; event records inspected | Configured / Tested |
+| S3 data events | S3 object-level activity records observed | Tested |
+| CloudWatch Logs | CloudTrail log group and log streams inspected | Verified |
+| Deletion metric filter | Filter configured for S3 `DeleteObject` events | Configured |
+| CloudWatch alarm | Deletion metric threshold and SNS action configured | Configured |
+| SNS subscription | Email subscription confirmed | Verified |
+| Deletion alert | Controlled deletion triggered the alarm | Tested |
+| Email notification | Actual SNS alarm notification received by email | Tested |
+| AWS Backup | Backup plan and successful backup jobs observed | Tested |
+| Recovery operation | Six objects successfully restored on 18 December 2026 | Tested |
+| Recovery verification | Restored `backup-test.txt` downloaded and its contents checked | Verified |
+| GitHub documentation | README, architecture source and evidence tracker published | Published |
+| Terraform source | Reusable S3 Terraform configuration published | Published |
 
-## Observed absence / not configured
+## 2. Observed Absence / Not Configured
 
-The CLI checks returned:
-- No S3 lifecycle configuration.
-- No S3 replication configuration.
-- No S3 bucket-tag set.
-- No bucket logging configuration was returned.
-- S3 notification configuration showed only an empty EventBridge configuration.
+The following features were not observed as configured during the recorded checks:
 
-These are not automatically failures; they are simply not claimed as configured project features.
+- S3 lifecycle configuration.
+- S3 replication configuration.
+- S3 bucket tags.
+- S3 server access logging configuration.
+- S3 notification configuration (EventBridge configuration was empty).
 
-## Outstanding tests
+These are not automatically failures and are not claimed as implemented project features.
 
-- [ ] Perform a controlled deletion test using a uniquely named disposable object.
-- [ ] Confirm the matching `DeleteObject` CloudTrail data event.
-- [ ] Confirm the CloudWatch metric increments.
-- [ ] Confirm the alarm transitions into ALARM.
-- [ ] Confirm the SNS email is actually delivered.
-- [ ] Implement and test automated backup creation.
-- [ ] Complete a version-based recovery drill and record the result.
-- [ ] Review Terraform configuration for complete coverage of intended resources.
-- [ ] Run final security and cost review.
+## 3. Remaining Work
 
-## Sanitization checklist before publishing evidence
+- [ ] Complete final review of the original Terraform workspace and published source.
+- [ ] Confirm the GitHub documentation accurately reflects the implemented architecture.
+- [ ] Complete final security and AWS cost review.
+- [ ] Review and sanitize project screenshots and supporting evidence.
+- [ ] Perform final GitHub repository review.
 
-- [ ] Remove AWS account IDs where not needed.
-- [ ] Redact access key IDs, secret keys, session tokens, and MFA details.
-- [ ] Redact source IP addresses and personal email addresses.
-- [ ] Redact request IDs, host IDs, console URLs, and other unnecessary identifiers.
-- [ ] Never commit Terraform state, plan files, or raw credential exports.
+## 4. Security and Publication Checklist
+
+- [ ] Remove unnecessary AWS account identifiers.
+- [ ] Redact access key IDs, secret keys, session tokens and MFA details.
+- [ ] Redact personal email addresses and unnecessary source IP addresses.
+- [ ] Remove unnecessary request IDs, host IDs, console URLs, and other unnecessary identifiers.
+- [ ] Never commit Terraform state files, saved plan files or raw credential exports.
+- [ ] Verify `.gitignore` excludes sensitive and local Terraform files.
+
+**Important:** Completed deletion-alert and recovery tests must not be repeated merely to update this document. Their previously recorded evidence is the basis for the completed statuses above.
