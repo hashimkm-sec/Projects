@@ -1,0 +1,12 @@
+flowchart TD
+    OP[Operator] --> IAM[IAM user with MFA]
+    IAM --> STS[STS AssumeRole]
+    STS --> ROLE[SecureCloud Backup Role]
+    ROLE --> S3[Private S3 bucket]
+    S3 --> CT[CloudTrail management and S3 data events]
+    CT --> CWL[CloudWatch Logs]
+    CWL --> MF[Deletion metric filter]
+    MF --> METRIC[S3ObjectDeletions metric]
+    METRIC --> ALARM[CloudWatch deletion alarm]
+    ALARM --> SNS[SNS alert topic]
+    SNS --> EMAIL[Confirmed email subscription]
