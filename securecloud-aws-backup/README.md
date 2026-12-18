@@ -1,8 +1,8 @@
-# SecureCloud – Secure S3 Storage, Backup & Security Monitoring
+# SecureCloud – Secure S3 Storage, Automated Backup & Security Monitoring
 
-A hands-on AWS security project documenting the configuration and verification of a private S3 storage environment, identity controls, audit logging, deletion monitoring, and Terraform adoption.
+A hands-on AWS security project demonstrating secure object storage, identity and access management, audit logging, security monitoring, automated backups, recovery testing, and Infrastructure as Code using Terraform.
 
-> **Project status:** In progress. This repository documents verified configuration and test results separately from planned or not-yet-demonstrated capabilities. It is not presented as a fully automated backup platform yet.
+> **Project status:** AWS implementation and primary security/recovery tests completed. Terraform source published and initial S3 infrastructure adoption verified. Final documentation and project review are in progress.
 
 ## Objectives
 
@@ -13,8 +13,10 @@ A hands-on AWS security project documenting the configuration and verification o
 - Record management and S3 object-level activity with AWS CloudTrail.
 - Send CloudTrail events to CloudWatch Logs.
 - Detect S3 object deletion through a CloudWatch metric filter and alarm.
-- Notify an email endpoint through Amazon SNS.
+- Deliver security notifications through Amazon SNS.
+- Configure automated backup and test recovery.
 - Adopt existing S3 configuration into Terraform without recreating the bucket.
+- Document implementation, testing and architecture in GitHub.
 
 ## Environment
 
@@ -23,6 +25,7 @@ A hands-on AWS security project documenting the configuration and verification o
 | Cloud provider | Amazon Web Services |
 | Region | Asia Pacific (Hyderabad), ap-south-2 |
 | Storage | Amazon S3 |
+| Backup | AWS Backup |
 | Identity | AWS IAM |
 | Audit | AWS CloudTrail |
 | Monitoring | Amazon CloudWatch |
@@ -30,69 +33,79 @@ A hands-on AWS security project documenting the configuration and verification o
 | Infrastructure as Code | Terraform |
 | Local shell | Windows PowerShell |
 
-The bucket name and account-specific identifiers are intentionally not repeated in this public project overview. They are defined in the local Terraform configuration and AWS account.
+The bucket name and account-specific identifiers are intentionally excluded from this public project overview.
 
 ## Architecture
 
 ```text
 Operator
-  |
-  | IAM user + MFA
-  v
+   |
+   v
+IAM User + MFA
+   |
+   v
 STS AssumeRole
-  |
-  v
+   |
+   v
 SecureCloud-Backup-Role
-  |
-  | scoped S3 permissions
-  v
-Private S3 bucket
-  |-- Versioning
-  |-- Server-side encryption (SSE-S3 / AES256)
-  |-- Block Public Access
-  |-- Bucket-owner-enforced ownership
-  |
-  +--> CloudTrail management events
-  +--> CloudTrail S3 data events
-          |
-          v
-      CloudWatch Logs
-          |
-          v
-      Metric filter: S3ObjectDeletionFilter
-          |
-          v
-      Metric: SecureCloudBackup/S3Security
-          |
-          v
-      Alarm: SecureCloudBackup-S3ObjectDeletion-Alarm
-          |
-          v
-      SNS topic: SecureCloudBackup-Alerts
-          |
-          v
-      Confirmed email subscription
+   |
+   v
+Private S3 Bucket
+   |-- Versioning
+   |-- SSE-S3 Encryption (AES256)
+   |-- Block Public Access
+   |-- BucketOwnerEnforced
+   |
+   +----> AWS Backup
+   |         |
+   |         v
+   |     Backup Recovery Points
+   |         |
+   |         v
+   |     Restore Operation
+   |         |
+   |         v
+   |     Recovery Verification
+   |
+   +----> AWS CloudTrail
+              |
+              v
+          CloudWatch Logs
+              |
+              v
+          Deletion Metric Filter
+              |
+              v
+          CloudWatch Alarm
+              |
+              v
+          Amazon SNS
+              |
+              v
+          Email Notification
 ```
 
 ## IAM design
 
-The project uses the IAM user `securecloud-operator` to assume the role `SecureCloud-Backup-Role`. The user has MFA enabled and a narrowly scoped `sts:AssumeRole` permission for that role.
+The project uses the IAM user `securecloud-operator` to assume the role `SecureCloud-Backup-Role`.
 
-The role has customer-managed policies for S3 backup operations and CloudTrail-related access. The S3 policy is scoped to the project bucket and its objects. It grants bucket listing/inspection and object upload/download/version-read actions. Object deletion is deliberately not included in the shown object-operation statement.
+The user has console access, MFA and a scoped `sts:AssumeRole` permission for that role.
 
-A successful STS caller-identity check confirmed that the CLI session was operating as the assumed role. Earlier project testing also recorded successful S3 object upload/download and a denied bucket-listing operation before the inspection permissions were expanded.
+The role has customer-managed policies for S3 backup operations and CloudTrail-related access. The S3 policy is scoped to the project bucket and its objects.
+
+Successful STS authentication and role assumption were demonstrated. Earlier project testing also recorded successful S3 object upload/download and a denied bucket-listing operation before inspection permissions were expanded.
 
 ## Storage security configuration
 
-Verified configuration includes:
+The following configuration was verified:
 
 - S3 bucket versioning enabled.
-- Default server-side encryption using SSE-S3 (AES256) and S3 Bucket Keys.
+- Default server-side encryption using SSE-S3 (AES256).
+- S3 Bucket Key enabled.
 - All four S3 Block Public Access settings enabled.
 - Object Ownership set to `BucketOwnerEnforced`.
-- Bucket policy and ACL inspection permissions added to the role after Terraform import initially encountered access-denied errors.
 
-The project does not claim that lifecycle expiration, replication, or server access logging is configured. CLI checks during the build found no lifecycle configuration, replication configuration, or bucket-tag set; the logging check returned no logging configuration.
+The project does not claim that lifecycle expiration, replication or server access logging is configured. CLI checks during implementation found no such configurations.
 
 ## Audit and monitoring
 
@@ -100,24 +113,45 @@ CloudTrail trail: `securecloud-backup-audit-trail`
 
 CloudWatch log group: `/aws/cloudtrail/securecloud-backup`
 
+S3 object-level data events were enabled and inspected.
+
 CloudWatch metric filter:
+
 - Name: `S3ObjectDeletionFilter`
 - Match: S3 `DeleteObject` events
 - Metric namespace: `SecureCloudBackup/S3Security`
 - Metric name: `S3ObjectDeletions`
 
 CloudWatch alarm:
+
 - Name: `SecureCloudBackup-S3ObjectDeletion-Alarm`
 - Statistic: Sum
 - Period: 1 minute
-- Threshold: at least 1 matching deletion event
+- Threshold: At least one matching deletion event
 - Alarm action: SNS topic `SecureCloudBackup-Alerts`
 
-The SNS email subscription was confirmed. End-to-end proof of a deletion causing an alarm transition and an email delivery remains a test to complete; configuration alone is not treated as proof of delivery.
+The SNS email subscription was confirmed.
+
+**End-to-end deletion alert testing was successfully completed.** A controlled deletion generated the corresponding alarm transition, and an actual SNS notification was received by email on 16 December 2026.
+
+## Automated backup and recovery
+
+AWS Backup was configured and successful backup jobs were observed.
+
+A recovery test was completed on 18 December 2026:
+
+- A restore operation was completed.
+- Six objects were restored to a separate recovery location.
+- `backup-test.txt` was downloaded.
+- Its contents were checked to verify recovery.
+
+An earlier backup job encountered an access-denied error. Subsequent backup jobs succeeded, and the recovery operation was completed successfully.
 
 ## Terraform adoption
 
-The existing S3 bucket was imported into Terraform rather than recreated. The local Terraform state currently tracks these resources:
+The existing S3 bucket was imported into Terraform rather than recreated.
+
+The original operational Terraform state tracks five resources:
 
 - `aws_s3_bucket.securecloud`
 - `aws_s3_bucket_versioning.securecloud`
@@ -125,46 +159,64 @@ The existing S3 bucket was imported into Terraform rather than recreated. The lo
 - `aws_s3_bucket_public_access_block.securecloud`
 - `aws_s3_bucket_ownership_controls.securecloud`
 
-The configuration was formatted and validated successfully. A saved plan completed with **no changes**, indicating that the imported resources matched the current Terraform configuration at the time of the check.
+The configuration was formatted, initialized and validated successfully.
 
-The AWS provider configuration uses the `ap-south-2` region. The CLI obtains temporary credentials through the configured AWS CLI profile with MFA; temporary session credentials must be refreshed when expired.
+The saved Terraform plan reported:
+
+**No changes. Your infrastructure matches the configuration.**
+
+This confirms that the five imported resources matched the Terraform configuration at the time of the plan.
+
+### Terraform workspace arrangement
+
+Two separate directories are maintained:
+
+1. `SecureCloud-Terraform/s3` — original operational workspace containing the imported Terraform state.
+2. `Projects-Publish/securecloud-aws-backup/terraform/s3` — reusable Terraform source published to GitHub.
+
+The publishing copy is not a second operational state. The original state must be preserved to avoid multiple Terraform states managing the same AWS resources.
 
 ### Run locally
 
-From the Terraform working directory:
+From the original operational Terraform working directory:
 
 ```powershell
 terraform init
-terraform fmt
+terraform fmt -check
 terraform validate
-
-# Refresh temporary MFA-backed role credentials before Terraform operations.
 terraform plan
 ```
 
-Review every plan before applying it. Do not run `terraform apply` merely to test the configuration; the imported resources already exist and the current plan reported no changes.
+Ensure valid AWS credentials are available before running AWS operations.
+
+Always review Terraform plans before applying changes. Do not run `terraform apply` merely to test the configuration.
 
 ## Repository safety
 
 Never commit:
+
 - `.terraform/`
 - `terraform.tfstate` or state backups
 - `*.tfplan` plan files or plan backups
-- AWS access keys, session tokens, MFA secrets, or credentials
-- Raw CloudTrail exports or screenshots containing account IDs, source IPs, request IDs, or other sensitive identifiers
+- AWS access keys, session tokens, MFA secrets or credentials
+- Raw CloudTrail exports or screenshots containing unnecessary sensitive information
 
-The local `.gitignore` excludes Terraform working data, state, plan files, variable files, crash logs, and local override files. Keep the provider lock file `.terraform.lock.hcl` committed for reproducible provider selection.
+The local `.gitignore` excludes Terraform working data, state, plan files, variable files, crash logs and local override files.
+
+Keep `.terraform.lock.hcl` committed for reproducible provider selection.
 
 ## Remaining work
 
-- Complete and document the controlled S3 deletion-alert test.
-- Verify CloudTrail event arrival, metric increment, alarm transition, and actual SNS email delivery.
-- Implement and test the automated backup workflow.
-- Complete a documented version-recovery drill.
-- Review the final Terraform configuration and state handling.
-- Perform a cost and security review.
-- Add sanitized evidence and a final architecture diagram.
+- Complete the final review of Terraform configuration and state handling.
+- Confirm README, evidence tracker and architecture diagram are consistent.
+- Perform final AWS security and cost review.
+- Sanitize and organize project screenshots and supporting evidence.
+- Complete the final GitHub repository review.
 
 ## Evidence standard
 
-Each capability should be labelled as **configured**, **tested**, or **verified** based on actual AWS output. Screenshots and logs added later must be sanitized before publication.
+Each capability is labelled as **configured**, **tested**, **verified** or **published** according to the evidence available.
+
+Completed deletion-alert and recovery tests must not be repeated merely for documentation purposes.
+
+All screenshots and logs must be sanitized before public release.
