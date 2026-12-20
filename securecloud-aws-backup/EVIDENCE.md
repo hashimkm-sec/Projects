@@ -1,50 +1,54 @@
-# Evidence and Verification Tracker
+# SecureCloud — Evidence and Verification Tracker
 
-Screenshot register: [evidence/README.md](evidence/README.md). The register identifies the screenshots supplied in the project conversation and clearly marks binary publication as pending; it does not claim those images are already in GitHub.
+This tracker distinguishes configuration, successful tests, and public evidence publication. The screenshot files are stored under [evidence/screenshots](evidence/screenshots/).
 
-This document records the implementation and testing evidence for SecureCloud – Secure S3 Storage, Automated Backup & Security Monitoring. Status labels distinguish configured resources from capabilities that have been tested or verified.
+## 1. IAM and access control
 
-## 1. IAM and Access Control
-
-| Area | Evidence observed | Status |
+| Control / test | Evidence | Status |
 |---|---|---|
-| IAM role | `SecureCloud-Backup-Role` created with trust allowing `securecloud-operator` to assume it | Configured |
-| IAM user | Console access, MFA and scoped AssumeRole policy | Configured |
-| STS authentication | Successful `get-caller-identity` and AssumeRole operations | Tested |
-| S3 permissions | Scoped S3 access configured through customer-managed policy; upload/download succeeded in earlier tests | Tested |
+| IAM role `SecureCloud-Backup-Role` | Role and trust relationship reviewed | Configured |
+| IAM user `securecloud-operator` | Console access and MFA configured | Configured |
+| AssumeRole policy | User permitted to assume the project role | Configured |
+| STS identity and role assumption | Successful CLI identity and AssumeRole operations recorded | Tested |
+| Scoped S3 permissions | Upload/download succeeded; bucket listing denial was observed during earlier least-privilege testing | Tested |
 
-## 2. S3 Storage Security
+Screenshots: [IAM user](evidence/screenshots/iam-user-and-access-setup.png), [IAM policy](evidence/screenshots/iam-policy-configuration.png), [role policy review](evidence/screenshots/iam-role-policy-review.png).
 
-| Area | Evidence observed | Status |
+## 2. S3 security
+
+| Control | Verified result | Status |
 |---|---|---|
-| Main S3 bucket | Existing project bucket created December 8, 2026 | Verified |
-| Versioning | Enabled and represented in Terraform state | Verified |
-| Default encryption | SSE-S3 (AES256); Bucket Key setting enabled in the observed configuration | Verified |
+| Bucket | Project bucket in ap-south-2 | Verified |
+| Versioning | Enabled | Verified |
+| Default encryption | SSE-S3 (AES256) | Verified |
+| Bucket Key setting | Enabled in observed bucket properties | Verified |
 | Block Public Access | All four settings enabled | Verified |
-| Object Ownership | `BucketOwnerEnforced` | Verified |
-| Terraform adoption | Five existing S3 resources imported into the original Terraform workspace | Verified |
-| Terraform plan | Saved plan reported no changes against the imported resources | Verified |
+| Object Ownership | BucketOwnerEnforced; ACLs disabled | Verified |
 
-## 3. CloudTrail and Security Monitoring
+Screenshots: [versioning](evidence/screenshots/s3-versioning-properties.webp), [encryption](evidence/screenshots/s3-encryption-properties.webp).
 
-| Area | Evidence observed | Status |
+## 3. CloudTrail, CloudWatch and SNS
+
+| Component / test | Evidence | Status |
 |---|---|---|
 | CloudTrail trail | `securecloud-backup-audit-trail` | Configured |
 | CloudWatch log group | `/aws/cloudtrail/securecloud-backup` | Configured |
 | S3 data events | Object-level activity records inspected | Tested |
-| Deletion metric filter | `S3ObjectDeletionFilter` matches S3 `DeleteObject` events | Configured |
-| Metric | `S3ObjectDeletions` in `SecureCloudBackup/S3Security` | Configured |
-| CloudWatch alarm | `SecureCloudBackup-S3ObjectDeletion-Alarm` | Configured |
+| Deletion metric filter | `S3ObjectDeletionFilter` matches S3 DeleteObject events | Configured |
+| Metric | `SecureCloudBackup/S3Security/S3ObjectDeletions` | Configured |
+| Alarm | `SecureCloudBackup-S3ObjectDeletion-Alarm` | Configured |
 | SNS topic | `SecureCloudBackup-Alerts` | Configured |
-| SNS subscription | Email subscription confirmed | Verified |
-| End-to-end deletion alert | Controlled deletion caused the alarm to transition to ALARM | Tested |
-| Email notification | Actual SNS alarm notification received by email on December 16, 2026 | Tested |
+| Email subscription | Confirmed | Verified |
+| End-to-end deletion alert | Controlled deletion moved alarm into ALARM | Tested |
+| Email delivery | Actual SNS email received on 16 December 2026 | Tested |
 
-## 4. AWS Backup and Recovery
+Screenshots: [SNS subscription](evidence/screenshots/sns-subscription-evidence.png), [CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-state.webp), [deletion alert email](evidence/screenshots/deletion-alert-email.webp).
 
-### Backup plan configuration
+## 4. AWS Backup and recovery
 
-| Setting | Observed value |
+### Observed plan configuration
+
+| Setting | Value |
 |---|---|
 | Backup plan | `SecureCloud-Daily-S3-Backup` |
 | Backup rule | `Daily-S3-Backup` |
@@ -52,90 +56,89 @@ This document records the implementation and testing evidence for SecureCloud �
 | Scheduled time | 12:30 AM Asia/Calcutta (UTC+05:30) |
 | Start window | 8 hours |
 | Completion window | 7 days |
-| Total retention | 1 week (7 days) |
-| Backup vault | Default |
-| Resource assignment | `SecureCloud-S3-Bucket-Assignment` |
+| Retention | 7 days |
+| Vault | Default |
 | Continuous backup | Disabled |
 | Cold storage transition | Not enabled |
 | Malware scan mode | None |
+| Backup ACLs | Disabled |
+| Backup object tags | Enabled |
 
-### Backup and restore evidence
+### Test outcomes
 
-| Area | Evidence observed | Status |
+| Test / observation | Result | Status |
 |---|---|---|
-| Recovery points | Five completed recovery points visible in the Default vault | Verified |
-| Backup job history | Three completed jobs and one earlier failed job (Access denied) shown in plan history | Verified |
-| Later backup activity | Subsequent successful backup jobs were recorded | Tested |
-| Restore job | Restore job completed successfully in 4 minutes on December 18, 2026 | Tested |
+| Recovery points | Five completed recovery points visible in Default vault | Verified |
+| Backup plan history | Three completed jobs and one earlier AccessDenied failure shown | Verified |
+| Subsequent backup jobs | Successful jobs recorded after initial failure | Tested |
+| Restore operation | Completed in four minutes on 18 December 2026 | Tested |
 | Restore destination | `securecloud-restore-test-20261218` | Verified |
-| Restored objects | Six objects restored; `backup-test.txt` downloaded and its contents checked | Tested |
+| Restored content | Six objects restored; `backup-test.txt` downloaded and content checked | Tested |
 
-The earlier AccessDenied backup job is retained in the project history for transparency. It was followed by successful backup jobs and a successful restore.
+Screenshots: [recovery points](evidence/screenshots/s3-backup-recovery-points.webp), [backup jobs](evidence/screenshots/backup-job-evidence.webp), [restore job](evidence/screenshots/restore-job-completed.webp), [restore verification](evidence/screenshots/backup-restore-verification.webp).
 
-### Backup configuration limitations
-
-The observed plan settings show:
-- Cold storage transition not enabled.
-- Continuous backup disabled.
-- Malware scan mode set to None.
-- Backup ACLs disabled.
-- Backup object tags enabled.
-- Backup indexes not enabled.
-
-These settings are documented as limitations, not claimed project capabilities.
+The initial AccessDenied job is retained in the record for transparency. Later jobs succeeded and the recovery test was successful. The completed restore test does not need to be repeated for documentation.
 
 ## 5. Terraform and GitHub
 
-| Area | Evidence observed | Status |
+| Item | Result | Status |
 |---|---|---|
-| Terraform formatting | `terraform fmt` completed successfully | Verified |
-| Terraform initialization | AWS provider initialized successfully in the publishing copy | Verified |
-| Terraform validation | `terraform validate` succeeded | Verified |
-| Original Terraform state | Five S3 resources imported in the original workspace | Verified |
-| Saved Terraform plan | No changes reported against imported resources on 20 December 2026; see [plan verification record](evidence/terraform-no-changes-plan-2026-12-20.md) | Verified |
-| GitHub documentation | README, architecture source and evidence tracker published | Published |
-| Terraform source | Reusable S3 Terraform configuration published | Published |
+| Original operational state | Five S3 resource addresses listed | Verified |
+| Resource import | Existing bucket and four related S3 configuration resources imported | Verified |
+| Formatting | `terraform fmt -check` passed | Verified |
+| Initialization | AWS provider initialized in published source copy | Verified |
+| Validation | `terraform validate` passed in published source copy | Verified |
+| Original workspace plan | Refreshed five resources and returned no changes on 20 Dec 2026 | Verified |
+| Terraform source | Reusable S3 source published under `terraform/s3/` | Published |
+| README and architecture | Published | Published |
+| Screenshot evidence | 15 image files present under evidence/screenshots | Published |
 
-The original operational Terraform workspace and the published GitHub clone are separate directories. The original workspace contains the imported state. The publishing clone is a source-code copy and must not independently manage the same AWS resources using a separate state.
+Plan record: [Terraform no-change plan — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md).
 
-## 6. Observed Absence / Not Configured
+**State safety:** the original local `SecureCloud-Terraform/s3` workspace is authoritative and contains the imported state. The published GitHub Terraform folder is source-only. Do not initialize a second independent state to manage the same live S3 resources.
 
-The following were not observed as configured during recorded checks:
+## 6. Not configured / not claimed
+
+The recorded checks did not show:
 - S3 lifecycle configuration.
 - S3 replication configuration.
+- S3 server access logging.
+- S3 EventBridge notification configuration.
 - S3 bucket tags.
-- S3 server access logging configuration.
-- S3 notification configuration (EventBridge configuration was empty).
 
-These are not automatically failures and are not claimed as implemented project features.
+These are explicitly excluded from project capability claims.
 
-## 7. Final Publication Checklist
+## 7. Screenshot inventory
 
-| Item | Status | Notes |
-|---|---|---|
-| Core AWS configuration | Complete | S3, IAM, CloudTrail, CloudWatch, SNS and AWS Backup configuration documented |
-| Deletion alert end-to-end test | Complete | Alarm transition and actual SNS email receipt recorded on 16 Dec 2026 |
-| Backup and recovery test | Complete | Successful restore and six restored objects verified on 18 Dec 2026 |
-| Terraform state adoption | Complete | Five existing S3 resources imported in the original operational workspace |
-| Terraform plan | Complete | No-change plan verified on 20 Dec 2026; no apply performed |
-| Terraform source publication | Complete | Reusable source published under `terraform/s3/` |
-| README and architecture | Published | Project overview, implementation, limitations and architecture source are in the repository |
-| Screenshot binary publication | Pending | Original screenshots are present in the project conversation evidence, but not yet committed as image files in this repository |
-| Final cost/security review | Pending | Review AWS spend and remove any unnecessary resources only after confirming project requirements |
-| Final repository review | Pending | Check links, image rendering and public-facing information after evidence upload |
+| File | Purpose |
+|---|---|
+| [s3-versioning-properties.webp](evidence/screenshots/s3-versioning-properties.webp) | S3 versioning |
+| [s3-encryption-properties.webp](evidence/screenshots/s3-encryption-properties.webp) | Default encryption |
+| [s3-backup-recovery-points.webp](evidence/screenshots/s3-backup-recovery-points.webp) | Backup vault and recovery points |
+| [iam-user-and-access-setup.png](evidence/screenshots/iam-user-and-access-setup.png) | IAM user and access setup |
+| [iam-policy-configuration.png](evidence/screenshots/iam-policy-configuration.png) | IAM policy |
+| [iam-role-policy-review.png](evidence/screenshots/iam-role-policy-review.png) | Role/policy review |
+| [sns-subscription-evidence.png](evidence/screenshots/sns-subscription-evidence.png) | SNS subscription |
+| [deletion-alert-email.webp](evidence/screenshots/deletion-alert-email.webp) | Actual deletion alert email |
+| [cloudwatch-alarm-state.webp](evidence/screenshots/cloudwatch-alarm-state.webp) | CloudWatch alarm state |
+| [restore-job-completed.webp](evidence/screenshots/restore-job-completed.webp) | Successful restore job |
+| [backup-restore-verification.webp](evidence/screenshots/backup-restore-verification.webp) | Restore verification |
+| [backup-job-evidence.webp](evidence/screenshots/backup-job-evidence.webp) | Backup job history |
+| [terraform-no-change-plan.png](evidence/screenshots/terraform-no-change-plan.png) | Successful no-change plan |
+| [terraform-state-and-validation.webp](evidence/screenshots/terraform-state-and-validation.webp) | Terraform state and validation |
+| [screenshots README](evidence/screenshots/README.md) | Evidence handling and index |
 
-The original Terraform workspace remains the authoritative state. The publishing clone is source-only; do not initialize a second independent state to manage the same live S3 resources.
+## 8. Final quality and security review
 
-## 8. Security and Publication Checklist
+- [x] Core AWS configuration and validation documented.
+- [x] Deletion alert and email delivery test documented.
+- [x] Backup and restore test documented.
+- [x] Terraform state and no-change plan documented.
+- [x] Screenshot files committed to GitHub.
+- [x] README and evidence index link to the image files.
+- [ ] Manually inspect each image at full size for exposed account IDs, personal email addresses, account display names or other unnecessary identifiers.
+- [ ] Confirm no credentials, access keys, secret keys, session tokens or MFA secrets are visible. Never publish these.
+- [ ] Review AWS billing and remove only resources that are no longer needed after confirming project requirements.
+- [ ] Final public repository review.
 
-- [x] Public Terraform source uses a placeholder bucket name; no live bucket name is embedded in the published example variable file.
-- [x] `.gitignore` excludes Terraform state, saved plans, local variable files, credentials and key material.
-- [x] Previously completed deletion alert and restore tests are documented; no repeat test is required for publication.
-- [ ] Redact AWS account identifiers and personal account display names from screenshots before upload.
-- [ ] Redact access key IDs, secret keys, session tokens and MFA details (never publish credentials).
-- [ ] Redact personal email addresses and unnecessary source IP addresses.
-- [ ] Remove unnecessary request IDs, host IDs, console URLs and other identifiers.
-- [ ] Upload only selected, readable, redacted screenshots; avoid uploading hundreds of near-duplicate captures.
-- [ ] Verify each uploaded image renders and its evidence-register link works.
-
-**Important:** Completed deletion-alert and recovery tests must not be repeated merely to update this document. Their previously recorded evidence is the basis for the completed statuses above.
+Do not repeat successful deletion-alert or restore tests merely to produce more screenshots. Use the existing evidence.
