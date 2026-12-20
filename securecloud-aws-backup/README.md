@@ -234,6 +234,7 @@ Keep `.terraform.lock.hcl` committed for reproducible provider selection.
 ## Evidence and verification records
 
 - [Evidence and verification tracker](EVIDENCE.md)
+- [Screenshot evidence register](evidence/README.md)
 - [Terraform no-change plan verification — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md)
 - [Architecture source](architecture.mmd)
 
