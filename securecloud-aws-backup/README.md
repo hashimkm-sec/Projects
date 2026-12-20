@@ -231,6 +231,14 @@ Keep `.terraform.lock.hcl` committed for reproducible provider selection.
 - Sanitize and organize project screenshots and supporting evidence.
 - Complete the final GitHub repository review.
 
+## Evidence and verification records
+
+- [Evidence and verification tracker](EVIDENCE.md)
+- [Terraform no-change plan verification — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md)
+- [Architecture source](architecture.mmd)
+
+The evidence tracker distinguishes configuration from successful tests. Screenshots are only published after confirming they do not expose credentials, MFA details, personal contact information or unnecessary account identifiers.
+
 ## Evidence standard
 
 Each capability is labelled as **configured**, **tested**, **verified** or **published** according to the evidence available.
