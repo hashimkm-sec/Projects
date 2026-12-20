@@ -1,42 +1,62 @@
 # SecureCloud evidence library
 
-This folder is the evidence index for the AWS implementation. It separates screenshot-backed console observations from test results recorded during the project.
+This directory contains the selected screenshot evidence for the AWS project. The files are grouped by implementation area and linked below for quick review.
 
-## Evidence register
+## 1. S3 security
 
-| ID | Evidence item | What it demonstrates | Recorded date | Publication status |
-|---|---|---|---|---|
-| SC-01 | S3 bucket overview and versioning | Main bucket exists in ap-south-2; versioning enabled | 8 Dec 2026 | Screenshot retained in conversation; public image pending |
-| SC-02 | S3 default encryption | SSE-S3 (AES256) and Bucket Key setting shown | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-03 | S3 Block Public Access | Block all public access enabled | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-04 | S3 Object Ownership | BucketOwnerEnforced; ACLs disabled | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-05 | AWS Backup vault | Default vault and five recovery points shown as completed | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-06 | AWS Backup plan | Daily backup rule, schedule and seven-day retention | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-07 | Backup job history | Three successful jobs and one earlier AccessDenied failure | 20 Dec 2026 review | Screenshot retained in conversation; public image pending |
-| SC-08 | Restore job | Restore completed to `securecloud-restore-test-20261218` | 18 Dec 2026 | Screenshot retained in conversation; public image pending |
-| SC-09 | Terraform state | Five existing S3 resources tracked by original workspace | 20 Dec 2026 | Terminal evidence retained in conversation; public image pending |
-| SC-10 | Terraform no-change plan | Terraform refreshed five resources and returned “No changes” | 20 Dec 2026 | Written verification published; screenshot image pending |
-| SC-11 | Deletion alert and SNS email | Controlled S3 deletion triggered CloudWatch alarm and email | 16 Dec 2026 | Historical screenshot/email evidence retained in conversation; public image pending |
-| SC-12 | IAM/MFA and AssumeRole | IAM user, role, MFA and successful STS role assumption | 9–20 Dec 2026 | Historical screenshot/terminal evidence retained in conversation; public image pending |
+| Screenshot | What it demonstrates |
+|---|---|
+| [S3 versioning](screenshots/s3-versioning-properties.webp) | Versioning enabled on the project bucket |
+| [S3 encryption](screenshots/s3-encryption-properties.webp) | Default SSE-S3 encryption and Bucket Key setting |
+| [Backup recovery points](screenshots/s3-backup-recovery-points.webp) | Completed recovery points in the AWS Backup vault |
 
-## Evidence handling
+## 2. IAM access control
 
-The screenshots supplied during the project include AWS console account context and identifiers. Before public image publication, redact:
-- AWS account ID and personal account display name.
-- Full bucket names and resource ARNs where not required.
-- Recovery point IDs, resource IDs and canonical IDs.
-- Personal email addresses, source IPs and request identifiers.
-- Any access key, session token, MFA secret or other credential (never publish these).
+| Screenshot | What it demonstrates |
+|---|---|
+| [IAM user and access setup](screenshots/iam-user-and-access-setup.png) | IAM user/access configuration |
+| [IAM policy configuration](screenshots/iam-policy-configuration.png) | Policy configuration evidence |
+| [IAM role policy review](screenshots/iam-role-policy-review.png) | Role and policy review |
 
-Do not redact the service setting, status, date, region, resource type or test result needed to understand the evidence.
+## 3. Audit, monitoring and notification
 
-## Important distinction
+| Screenshot | What it demonstrates |
+|---|---|
+| [SNS subscription](screenshots/sns-subscription-evidence.png) | SNS email subscription confirmation |
+| [CloudWatch alarm state](screenshots/cloudwatch-alarm-state.webp) | Alarm state evidence |
+| [Deletion alert email](screenshots/deletion-alert-email.webp) | Actual email notification from the deletion alert test |
 
-“Screenshot retained in conversation; public image pending” means the screenshot was supplied in the ChatGPT conversation but has not been committed as a binary image in this GitHub repository. The written evidence records and test outcomes are documented separately. No screenshot publication is claimed until the actual image file is visible in this folder.
+## 4. Backup and recovery
 
-## Related records
+| Screenshot | What it demonstrates |
+|---|---|
+| [Backup job evidence](screenshots/backup-job-evidence.webp) | Backup job history |
+| [Restore job completed](screenshots/restore-job-completed.webp) | Successful restore job |
+| [Backup restore verification](screenshots/backup-restore-verification.webp) | Restore workflow and recovered data verification |
 
-- [Project README](../README.md)
+## 5. Terraform
+
+| Screenshot | What it demonstrates |
+|---|---|
+| [Terraform no-change plan](screenshots/terraform-no-change-plan.png) | Plan refreshed five imported resources and reported no changes |
+| [Terraform state and validation](screenshots/terraform-state-and-validation.webp) | Terraform state and validation evidence |
+
+## Evidence interpretation
+
+- The deletion alert email records a successful end-to-end test completed on 16 December 2026.
+- The restore screenshots support the successful restore completed on 18 December 2026, including six recovered objects and the subsequent file-content check.
+- The Terraform plan screenshot supports the no-change plan completed on 20 December 2026.
+- The screenshot inventory contains 15 image files. It is a selected evidence set, not a claim that every intermediate console screen is included.
+
+## Privacy review before public sharing
+
+These screenshots were supplied for the project and committed as image files. A final visual privacy review is still required before broad public sharing. Inspect the full-resolution images and redact account IDs, personal email addresses, account display names, source IPs and unnecessary resource identifiers. Never publish AWS credentials, secret keys, session tokens or MFA secrets.
+
+The evidence is intended to prove service settings and outcomes. Keep the relevant setting, status, date and test result visible when redacting.
+
+## Related project records
+
+- [Project overview](../README.md)
 - [Evidence and verification tracker](../EVIDENCE.md)
 - [Terraform no-change plan verification](terraform-no-changes-plan-2026-12-20.md)
 - [Architecture source](../architecture.mmd)
