@@ -2,7 +2,7 @@
 
 A hands-on AWS cloud security project combining protected object storage, role-based access, audit logging, deletion-event detection, email alerting, backup recovery and Terraform.
 
-> **Project status:** Core implementation, functional tests, Terraform state verification and portfolio documentation are complete.
+> **Project status:** Completed — implementation, functional validation, Terraform state verification and portfolio documentation are published.
 
 ## At a glance
 
@@ -172,7 +172,7 @@ The project does not claim the following capabilities:
 - Full infrastructure provisioning through Terraform.
 - Production-grade disaster recovery or compliance certification.
 
-This is a practical learning portfolio project, not a production reference architecture. AWS configuration and costs can change after the recorded tests; the evidence describes what was observed at the time of capture.
+This is a practical learning portfolio project, not a production reference architecture. The evidence describes the AWS configuration and test outcomes observed at the time of capture.
 
 ## Repository contents
 
@@ -186,4 +186,4 @@ This is a practical learning portfolio project, not a production reference archi
 
 ## Final project status
 
-Core AWS configuration, IAM/STS testing, deletion-alert delivery, backup and restore validation, Terraform import and no-change planning, documentation and curated evidence publication are complete. A separate cost/resource review is recommended before leaving AWS resources running.
+**Project completed.** Core AWS security configuration, IAM/STS access testing, CloudTrail auditing, CloudWatch S3 deletion detection, SNS email alerting, AWS Backup configuration and restore validation, Terraform resource import and no-change planning, and project documentation have been completed. The architecture, Terraform source, verification records and curated evidence gallery are published in this repository.
