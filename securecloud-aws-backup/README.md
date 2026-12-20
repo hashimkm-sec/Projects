@@ -2,7 +2,7 @@
 
 A hands-on AWS security project demonstrating secure object storage, identity and access management, audit logging, security monitoring, automated backups, recovery testing, and Infrastructure as Code using Terraform.
 
-> **Project status:** AWS implementation and primary security/recovery tests completed. Terraform source published and initial S3 infrastructure adoption verified. Final documentation and project review are in progress.
+> **Project status:** Core AWS implementation, deletion-alert testing, backup/recovery testing, and Terraform S3 adoption are complete. Terraform source and project documentation are published. Final evidence-image publication and a last security/cost review remain.
 
 ## Objectives
 
@@ -33,7 +33,7 @@ A hands-on AWS security project demonstrating secure object storage, identity an
 | Infrastructure as Code | Terraform |
 | Local shell | Windows PowerShell |
 
-The bucket name and account-specific identifiers are intentionally excluded from this public project overview.
+The live bucket name, AWS account ID, ARNs, credentials and personal identifiers are intentionally excluded from this public project overview.
 
 ## Architecture
 
@@ -223,13 +223,23 @@ The local `.gitignore` excludes Terraform working data, state, plan files, varia
 
 Keep `.terraform.lock.hcl` committed for reproducible provider selection.
 
+## Project timeline
+
+| Date | Milestone |
+|---|---|
+| 8 Dec 2026 | Project created; initial IAM role and S3 bucket established |
+| 9 Dec 2026 | IAM user, MFA, role trust and scoped access tested |
+| 11 Dec 2026 | CloudTrail and KMS-related audit configuration established |
+| 12 Dec 2026 | S3 data events, CloudWatch Logs, deletion metric filter, alarm and SNS configured |
+| 16 Dec 2026 | End-to-end S3 deletion alert and email delivery verified |
+| 17–18 Dec 2026 | AWS Backup jobs, recovery points and successful restore verified |
+| 18–20 Dec 2026 | Existing S3 resources imported into Terraform; no-change plan verified; reusable Terraform source published |
+
 ## Remaining work
 
-- Complete the final review of Terraform configuration and state handling.
-- Confirm README, evidence tracker and architecture diagram are consistent.
-- Perform final AWS security and cost review.
-- Sanitize and organize project screenshots and supporting evidence.
-- Complete the final GitHub repository review.
+- Publish selected, redacted original screenshots as binary files under `evidence/` (the current evidence register identifies the screenshots and their publication status; it does not imply the images are already committed).
+- Complete final AWS security and cost review.
+- Perform final GitHub repository review.
 
 ## Evidence and verification records
 
@@ -238,7 +248,7 @@ Keep `.terraform.lock.hcl` committed for reproducible provider selection.
 - [Terraform no-change plan verification — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md)
 - [Architecture source](architecture.mmd)
 
-The evidence tracker distinguishes configuration from successful tests. Screenshots are only published after confirming they do not expose credentials, MFA details, personal contact information or unnecessary account identifiers.
+The evidence tracker distinguishes configuration from successful tests. The evidence register records the screenshots supplied during the project, but the original binary screenshots are not yet committed to GitHub. They must be redacted before public publication to remove credentials, MFA details, personal contact information and unnecessary account identifiers.
 
 ## Evidence standard
 
