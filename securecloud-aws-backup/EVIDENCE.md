@@ -109,21 +109,33 @@ The following were not observed as configured during recorded checks:
 
 These are not automatically failures and are not claimed as implemented project features.
 
-## 7. Remaining Work
+## 7. Final Publication Checklist
 
-- [ ] Complete final review of the original Terraform workspace and published source.
-- [ ] Confirm README, evidence tracker and architecture diagram remain consistent.
-- [ ] Complete final security and AWS cost review.
-- [ ] Review and sanitize project screenshots and supporting evidence.
-- [ ] Perform final GitHub repository review.
+| Item | Status | Notes |
+|---|---|---|
+| Core AWS configuration | Complete | S3, IAM, CloudTrail, CloudWatch, SNS and AWS Backup configuration documented |
+| Deletion alert end-to-end test | Complete | Alarm transition and actual SNS email receipt recorded on 16 Dec 2026 |
+| Backup and recovery test | Complete | Successful restore and six restored objects verified on 18 Dec 2026 |
+| Terraform state adoption | Complete | Five existing S3 resources imported in the original operational workspace |
+| Terraform plan | Complete | No-change plan verified on 20 Dec 2026; no apply performed |
+| Terraform source publication | Complete | Reusable source published under `terraform/s3/` |
+| README and architecture | Published | Project overview, implementation, limitations and architecture source are in the repository |
+| Screenshot binary publication | Pending | Original screenshots are present in the project conversation evidence, but not yet committed as image files in this repository |
+| Final cost/security review | Pending | Review AWS spend and remove any unnecessary resources only after confirming project requirements |
+| Final repository review | Pending | Check links, image rendering and public-facing information after evidence upload |
+
+The original Terraform workspace remains the authoritative state. The publishing clone is source-only; do not initialize a second independent state to manage the same live S3 resources.
 
 ## 8. Security and Publication Checklist
 
-- [ ] Remove unnecessary AWS account identifiers.
-- [ ] Redact access key IDs, secret keys, session tokens and MFA details.
+- [x] Public Terraform source uses a placeholder bucket name; no live bucket name is embedded in the published example variable file.
+- [x] `.gitignore` excludes Terraform state, saved plans, local variable files, credentials and key material.
+- [x] Previously completed deletion alert and restore tests are documented; no repeat test is required for publication.
+- [ ] Redact AWS account identifiers and personal account display names from screenshots before upload.
+- [ ] Redact access key IDs, secret keys, session tokens and MFA details (never publish credentials).
 - [ ] Redact personal email addresses and unnecessary source IP addresses.
-- [ ] Remove unnecessary request IDs, host IDs, console URLs and other unnecessary identifiers.
-- [ ] Never commit Terraform state files, saved plan files or raw credential exports.
-- [ ] Verify `.gitignore` excludes sensitive and local Terraform files.
+- [ ] Remove unnecessary request IDs, host IDs, console URLs and other identifiers.
+- [ ] Upload only selected, readable, redacted screenshots; avoid uploading hundreds of near-duplicate captures.
+- [ ] Verify each uploaded image renders and its evidence-register link works.
 
 **Important:** Completed deletion-alert and recovery tests must not be repeated merely to update this document. Their previously recorded evidence is the basis for the completed statuses above.
