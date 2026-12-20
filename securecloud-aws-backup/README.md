@@ -2,7 +2,7 @@
 
 A hands-on AWS security engineering project covering secure object storage, IAM access control, CloudTrail auditing, CloudWatch detection, SNS notifications, automated backups, recovery testing and Terraform adoption.
 
-**Project status:** Core AWS implementation and key validation tests are complete. Terraform source and project documentation are published. The screenshot collection has been audited and unrelated or incorrectly labelled images removed. The remaining screenshots are a selected subset; some configuration claims are supported by the project test record rather than a retained screenshot.
+**Project status:** Core AWS implementation and key validation tests are complete. Terraform source and project documentation are published. The previous screenshot collection was removed after filename/content mismatches were found. The remaining screenshots are a selected subset; some configuration claims are supported by the project test record rather than a retained screenshot.
 
 ## Project highlights
 
@@ -129,27 +129,10 @@ This verifies that the imported resources matched the Terraform configuration at
 
 Terraform source: [terraform/s3](terraform/s3/)
 
-## Selected evidence
+## Evidence and verification
 
-### Monitoring
+The screenshot folder is intentionally empty. Previously published screenshots were removed after an audit found filename/content mismatches. The implementation and test record is documented in [EVIDENCE.md](EVIDENCE.md); narrative records are not a substitute for visual evidence.
 
-![CloudWatch deletion alarm](evidence/screenshots/cloudwatch-alarm-state.webp)
-
-![SNS deletion alert email](evidence/screenshots/deletion-alert-email.webp)
-
-### Backup and recovery
-
-![AWS Backup recovery points](evidence/screenshots/s3-backup-recovery-points.webp)
-
-![Protected resource and last backup](evidence/screenshots/backup-restore-verification.webp)
-
-![Restored S3 object inventory](evidence/screenshots/backup-job-evidence.webp)
-
-### Terraform
-
-![Terraform no-change plan](evidence/screenshots/terraform-no-change-plan.png)
-
-The screenshot folder intentionally contains only selected evidence that could be accurately matched to its content. Refer to [the evidence tracker](EVIDENCE.md) for the full implementation and test record, and [the screenshot index](evidence/screenshots/README.md) for the exact scope of each image.
 
 ## Repository guide
 
