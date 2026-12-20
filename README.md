@@ -4,11 +4,11 @@
 
 ### AWS Cloud · Linux · IT Infrastructure · Security
 
-*A hands-on learning portfolio — built one project at a time.*
+*A hands-on technical portfolio focused on practical cloud, infrastructure and security work.*
 
-[![Bash](https://img.shields.io/badge/Bash-Scripting-293137?style=for-the-badge&logo=gnubash&logoColor=white)](./)
+[![AWS](https://img.shields.io/badge/AWS-Cloud%20Security-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](./securecloud-aws-backup/)
 [![Linux](https://img.shields.io/badge/Linux-Administration-FCC624?style=for-the-badge&logo=linux&logoColor=111111)](./)
-[![Azure](https://img.shields.io/badge/Azure-Identity%20%26%20RBAC-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](./)
+[![Azure](https://img.shields.io/badge/Azure-Identity%20%26%20RBAC-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](./IAM-Labs/)
 
 </div>
 
@@ -16,38 +16,42 @@
 
 ## Explore the portfolio
 
-| Project | What you’ll find | Focus |
+| Project | Overview | Focus |
 |:--|:--|:--|
-| **[SecureCloud – AWS S3 Backup & Security Monitoring](./securecloud-aws-backup/)** | Secure S3 storage, IAM role-based access, CloudTrail auditing, CloudWatch deletion alerts, SNS email notifications, AWS Backup recovery and Terraform | AWS · Cloud Security · IAM · Monitoring · Backup · Terraform |
-| **[AuthWatch](./authwatch/)** | A Bash tool for summarizing SSH authentication log events | Linux logs · Bash · SOC L1 fundamentals |
-| **[Automated Directory Backup](./automated-directory-backup/)** | A course project that archives recently modified files | Bash · tar · Scheduling concepts |
-| **[Identity & RBAC Lab](./IAM-Labs/)** | An Azure lab exploring roles and resource permissions | Azure · IAM · RBAC |
+| **[SecureCloud — AWS S3 Backup & Security Monitoring](./securecloud-aws-backup/)** | Secure S3 storage, IAM role assumption, CloudTrail auditing, CloudWatch deletion detection, SNS email alerts, AWS Backup recovery and Terraform | AWS · Cloud Security · IAM · Monitoring · Backup · Terraform |
+| **[AuthWatch](./authwatch/)** | Bash utility for summarizing SSH authentication events | Linux logs · Bash · SOC L1 fundamentals |
+| **[Automated Directory Backup](./automated-directory-backup/)** | Timestamped archive of recently modified files | Bash · tar · Scheduling concepts |
+| **[Identity & RBAC Lab](./IAM-Labs/)** | Azure role-assignment and resource-permission lab | Azure · IAM · RBAC |
 
 ---
 
-## SecureCloud — AWS S3 Backup & Security Monitoring
+## Featured project: SecureCloud
 
-A practical AWS security project built in the Hyderabad region. It secures an S3 bucket with versioning, encryption and public-access blocking; uses IAM role assumption and MFA; audits S3 object activity with CloudTrail; detects deletion events with CloudWatch; sends SNS email alerts; and verifies backup recovery with AWS Backup.
+A practical AWS security project built in the Asia Pacific (Hyderabad) region. It combines S3 security controls, IAM role-based access, CloudTrail data-event auditing, CloudWatch alerting, SNS email delivery, AWS Backup and a tested restore workflow.
 
-**Includes:** Architecture source · evidence and verification tracker · reusable Terraform S3 configuration · documented deletion-alert and restore tests.
+**Implementation highlights**
+- S3 versioning, SSE-S3 default encryption, Block Public Access and BucketOwnerEnforced ownership.
+- MFA-protected operator identity and an assumable project role.
+- CloudTrail S3 object-level data events routed to CloudWatch Logs.
+- CloudWatch metric filter and alarm for object-deletion events, with SNS email notification.
+- Daily AWS Backup plan and a successful restore test.
+- Five existing S3 resources imported into the original Terraform state; a later plan reported no changes.
+
+**Evidence:** 12 selected screenshots, an evidence ledger, architecture source, Terraform source and written verification records are available in the [SecureCloud project](./securecloud-aws-backup/).
 
 [Explore SecureCloud →](./securecloud-aws-backup/)
-
-> The project documents an earlier failed backup job alongside later successful backups and recovery. Its screenshot folder is currently empty: earlier images were removed after filename/content mismatches were found. Configuration and test details are documented in the project evidence tracker.
 
 ---
 
 ## AuthWatch — SSH Log Triage
 
-Reads a sample or Linux authentication log and summarizes failed SSH passwords, invalid-user attempts, and accepted logins. A configurable threshold highlights IP addresses with repeated failed attempts.
+Reads a sample or Linux authentication log and summarizes failed SSH passwords, invalid-user attempts and accepted logins. A configurable threshold highlights IP addresses with repeated failed attempts.
 
 **Includes:** Bash script · synthetic log fixture · test script · setup guide.
 
 [Explore AuthWatch →](./authwatch/)
 
 > A learning and triage aid—not a production SIEM or proof of compromise.
-
----
 
 ## Automated Directory Backup
 
@@ -59,8 +63,6 @@ A course project that creates a timestamped compressed archive of files modified
 
 > An instructional project, not a production backup solution.
 
----
-
 ## Identity & RBAC Lab
 
 A hands-on lab exploring how Azure role assignments affect a user's ability to work with cloud resources.
@@ -71,6 +73,6 @@ A hands-on lab exploring how Azure role assignments affect a user's ability to w
 
 ---
 
-## Learning journey
+## Learning approach
 
-These projects document practical learning in Linux, IT infrastructure, and security. Some began as guided course exercises. I’m continuing to understand each step, improve my work, and build on these foundations.
+Projects document practical learning through implementation, validation, troubleshooting and evidence. Some began as guided course exercises; the portfolio distinguishes those learning exercises from independently verified project outcomes.
