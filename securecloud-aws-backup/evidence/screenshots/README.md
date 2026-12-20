@@ -1,6 +1,6 @@
 # SecureCloud screenshot collection
 
-The 15 selected screenshot files in this folder provide visual evidence for the SecureCloud AWS project. The project README includes a visual gallery; the full evidence tracker explains the configuration and test outcome represented by each image.
+The 14 selected screenshot files in this folder provide visual evidence for the SecureCloud AWS project. The project README includes a visual gallery; the full evidence tracker explains the configuration and test outcome represented by each image.
 
 ## Screenshot files
 
