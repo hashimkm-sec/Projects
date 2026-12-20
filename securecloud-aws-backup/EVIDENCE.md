@@ -90,7 +90,7 @@ These settings are documented as limitations, not claimed project capabilities.
 | Terraform initialization | AWS provider initialized successfully in the publishing copy | Verified |
 | Terraform validation | `terraform validate` succeeded | Verified |
 | Original Terraform state | Five S3 resources imported in the original workspace | Verified |
-| Saved Terraform plan | No changes reported against imported resources | Verified |
+| Saved Terraform plan | No changes reported against imported resources on 20 December 2026; see [plan verification record](evidence/terraform-no-changes-plan-2026-12-20.md) | Verified |
 | GitHub documentation | README, architecture source and evidence tracker published | Published |
 | Terraform source | Reusable S3 Terraform configuration published | Published |
 
