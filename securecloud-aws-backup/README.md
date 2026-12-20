@@ -101,7 +101,7 @@ The following configuration was verified:
 
 - S3 bucket versioning enabled.
 - Default server-side encryption using SSE-S3 (AES256).
-- S3 Bucket Key enabled.
+- S3 Bucket Key setting enabled in the observed bucket configuration.
 - All four S3 Block Public Access settings enabled.
 - Object Ownership set to `BucketOwnerEnforced`.
 
@@ -136,16 +136,34 @@ The SNS email subscription was confirmed.
 
 ## Automated backup and recovery
 
-AWS Backup was configured and successful backup jobs were observed.
+AWS Backup plan: `SecureCloud-Daily-S3-Backup`
+
+Backup rule: `Daily-S3-Backup`
+
+The observed backup configuration is:
+
+| Setting | Value |
+|---|---|
+| Frequency | Daily |
+| Scheduled time | 12:30 AM Asia/Calcutta (UTC+05:30) |
+| Start window | 8 hours |
+| Completion window | 7 days |
+| Retention | 7 days |
+| Backup vault | Default |
+| Continuous backup | Disabled |
+| Cold storage transition | Not enabled |
+| Malware scan mode | None |
+
+Five completed recovery points were visible in the Default backup vault. The plan history showed three completed backup jobs and one earlier failed job with an AccessDenied result; subsequent backup jobs succeeded.
 
 A recovery test was completed on 18 December 2026:
 
-- A restore operation was completed.
-- Six objects were restored to a separate recovery location.
+- The restore job completed successfully in four minutes.
+- Six objects were restored to `securecloud-restore-test-20261218`.
 - `backup-test.txt` was downloaded.
 - Its contents were checked to verify recovery.
 
-An earlier backup job encountered an access-denied error. Subsequent backup jobs succeeded, and the recovery operation was completed successfully.
+The earlier backup-job failure is retained in the project history for transparency. It was followed by successful backup jobs and a successful restore operation.
 
 ## Terraform adoption
 
