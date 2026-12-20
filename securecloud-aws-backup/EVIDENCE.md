@@ -1,5 +1,7 @@
 # Evidence and Verification Tracker
 
+Screenshot register: [evidence/README.md](evidence/README.md). The register identifies the screenshots supplied in the project conversation and clearly marks binary publication as pending; it does not claim those images are already in GitHub.
+
 This document records the implementation and testing evidence for SecureCloud – Secure S3 Storage, Automated Backup & Security Monitoring. Status labels distinguish configured resources from capabilities that have been tested or verified.
 
 ## 1. IAM and Access Control
