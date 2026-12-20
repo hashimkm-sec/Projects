@@ -2,7 +2,7 @@
 
 # 🚀 My Technical Projects
 
-### Linux · IT Infrastructure · Security
+### AWS Cloud · Linux · IT Infrastructure · Security
 
 *A hands-on learning portfolio — built one project at a time.*
 
@@ -18,9 +18,23 @@
 
 | Project | What you’ll find | Focus |
 |:--|:--|:--|
+| ☁️ **[SecureCloud – AWS S3 Backup & Security Monitoring](./securecloud-aws-backup/)** | Secure S3 storage, IAM role-based access, CloudTrail auditing, CloudWatch deletion alerts, SNS email notifications, AWS Backup recovery and Terraform | AWS · Cloud Security · IAM · Monitoring · Backup · Terraform |
 | 🛡️ **[AuthWatch](./authwatch/)** | A Bash tool for summarizing SSH authentication log events | Linux logs · Bash · SOC L1 fundamentals |
 | 📦 **[Automated Directory Backup](./automated-directory-backup/)** | A course project that archives recently modified files | Bash · `tar` · Scheduling concepts |
 | 🔐 **[Identity & RBAC Lab](./IAM-Labs/)** | An Azure lab exploring roles and resource permissions | Azure · IAM · RBAC |
+
+---
+
+## ☁️ SecureCloud – AWS S3 Backup & Security Monitoring
+### Secure Storage · Audit Visibility · Recovery · Infrastructure as Code
+
+A practical AWS security project built in the Hyderabad region. It secures an S3 bucket with versioning, encryption and public-access blocking; uses IAM role assumption and MFA; audits S3 object activity with CloudTrail; detects deletion events with CloudWatch; sends SNS email alerts; and verifies backup recovery with AWS Backup.
+
+**Includes:** Architecture source · evidence and verification tracker · reusable Terraform S3 configuration · documented deletion-alert and restore tests.
+
+[**Explore SecureCloud →**](./securecloud-aws-backup/)
+
+> The project documents observed limitations and an earlier failed backup job alongside successful later backups and recovery. Screenshot binaries are being curated and redacted before publication.
 
 ---
 
