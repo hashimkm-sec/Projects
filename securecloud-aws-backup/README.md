@@ -2,7 +2,7 @@
 
 A hands-on AWS security engineering project covering secure object storage, IAM access control, CloudTrail auditing, CloudWatch detection, SNS notifications, automated backups, recovery testing and Terraform adoption.
 
-**Project status:** Core AWS implementation and its key validation tests are complete. Terraform source and documentation are published. Selected screenshot evidence is now present in the repository; a final visual redaction review remains important before sharing the repository widely.
+**Project status:** Core AWS implementation and key validation tests are complete. Terraform source and project documentation are published. The screenshot collection has been audited and unrelated or incorrectly labelled images removed. The remaining screenshots are a selected subset; some configuration claims are supported by the project test record rather than a retained screenshot.
 
 ## Project highlights
 
@@ -129,38 +129,27 @@ This verifies that the imported resources matched the Terraform configuration at
 
 Terraform source: [terraform/s3](terraform/s3/)
 
-## Evidence gallery
+## Selected evidence
 
-The screenshots below are selected project evidence. The evidence tracker explains what each image supports and records test status.
+### Monitoring
 
-### S3 security
+![CloudWatch deletion alarm](evidence/screenshots/cloudwatch-alarm-state.webp)
 
-![S3 versioning](evidence/screenshots/s3-versioning-properties.webp)
-![S3 encryption](evidence/screenshots/s3-encryption-properties.webp)
-
-### IAM access control
-
-![IAM user and access setup](evidence/screenshots/iam-user-and-access-setup.png)
-![IAM policy configuration](evidence/screenshots/iam-policy-configuration.png)
-![IAM role policy review](evidence/screenshots/iam-role-policy-review.png)
-
-### Monitoring and notification
-
-![SNS subscription](evidence/screenshots/sns-subscription-evidence.png)
-![CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-state.webp)
-![Deletion alert email](evidence/screenshots/deletion-alert-email.webp)
+![SNS deletion alert email](evidence/screenshots/deletion-alert-email.webp)
 
 ### Backup and recovery
 
-![Backup recovery points](evidence/screenshots/s3-backup-recovery-points.webp)
-![Backup job evidence](evidence/screenshots/backup-job-evidence.webp)
-![Restore job completed](evidence/screenshots/restore-job-completed.webp)
-![Backup restore verification](evidence/screenshots/backup-restore-verification.webp)
+![AWS Backup recovery points](evidence/screenshots/s3-backup-recovery-points.webp)
+
+![Protected resource and last backup](evidence/screenshots/backup-restore-verification.webp)
+
+![Restored S3 object inventory](evidence/screenshots/backup-job-evidence.webp)
 
 ### Terraform
 
 ![Terraform no-change plan](evidence/screenshots/terraform-no-change-plan.png)
-![Terraform state and validation](evidence/screenshots/terraform-state-and-validation.webp)
+
+The screenshot folder intentionally contains only selected evidence that could be accurately matched to its content. Refer to [the evidence tracker](EVIDENCE.md) for the full implementation and test record, and [the screenshot index](evidence/screenshots/README.md) for the exact scope of each image.
 
 ## Repository guide
 
@@ -168,7 +157,7 @@ The screenshots below are selected project evidence. The evidence tracker explai
 - [Screenshot evidence index](evidence/README.md)
 - [Terraform plan verification record](evidence/terraform-no-changes-plan-2026-12-20.md)
 - [Terraform source](terraform/s3/)
-- [Architecture diagram source](architecture.mmd)
+- [Architecture source](architecture.mmd)
 
 ## Limitations and honest reporting
 
@@ -177,8 +166,8 @@ The screenshots below are selected project evidence. The evidence tracker explai
 - Continuous backup and malware scanning were not enabled.
 - S3 lifecycle, replication and server access logging were not configured.
 - The Terraform source published to GitHub is not a second active state manager.
-- Screenshots should be visually reviewed for account identifiers, email addresses and other personal or sensitive details before public sharing. Never publish access keys, secret keys, session tokens or MFA secrets.
+- The retained screenshot set is selective and does not independently show every configured control. See the evidence tracker for the distinction between tested/configured items and retained visual proof.
 
 ## Final status
 
-Core implementation, deletion alert test, backup/recovery test, original Terraform state adoption, no-change plan and source-code publication are complete. Remaining portfolio work is a final screenshot privacy review and final repository/cost review.
+Core implementation, deletion alert test, backup/recovery test, original Terraform state adoption, no-change plan and source-code publication are complete. Remaining portfolio work is a final account-identifier privacy review of the retained images and an AWS cost/resource review.
