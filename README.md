@@ -33,7 +33,7 @@ A practical AWS security project built in the Hyderabad region. It secures an S3
 
 [Explore SecureCloud →](./securecloud-aws-backup/)
 
-> The project documents an earlier failed backup job alongside later successful backups and recovery. Its evidence folder contains selected screenshots that have been checked against their contents; it does not claim to include a screenshot of every configured control.
+> The project documents an earlier failed backup job alongside later successful backups and recovery. Its screenshot folder is currently empty: earlier images were removed after filename/content mismatches were found. Configuration and test details are documented in the project evidence tracker.
 
 ---
 
