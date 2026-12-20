@@ -1,56 +1,56 @@
-# Screenshot reconstruction audit — 20 December 2026
+# Screenshot review history and publication decision
 
 ## Purpose
 
-This is an audit of the chronological screenshot review sheets recovered from the project conversation. It records what the sheets visibly contain and how those records relate to the project. It is **not** a replacement for the original, full-resolution screenshots.
+This note preserves the earlier chronological review of the project screenshot archive and explains how the final public gallery was selected. It is a historical review record; the current image-to-claim mapping is maintained in [SCREENSHOT_EVIDENCE_LEDGER.csv](SCREENSHOT_EVIDENCE_LEDGER.csv).
 
-## Important source limitation
+## Initial review limitation
 
-The recovered review archive currently available for this audit consists of dated contact-sheet images (multiple screenshots reduced into each sheet), not the individual original screenshot files. The thumbnails are useful for identifying evidence and matching it to project stages, but they are too small for dependable reading, redaction, or recruiter-facing publication. Therefore, none of these contact sheets is being presented as an original screenshot, and no thumbnail has been promoted to standalone proof.
+The first reconstruction pass used dated contact sheets to map the project timeline. Contact-sheet thumbnails were useful for identifying likely evidence, but were not suitable for dependable reading, redaction or recruiter-facing publication. They were not promoted as standalone screenshots.
+
+The later publication pass used the individual full-resolution source images for the selected gallery. Twelve images were individually selected, reviewed, redacted where required and uploaded under descriptive filenames.
 
 ## Chronological review
 
-| Date / source sheet | Visible screenshot subjects | Evidence classification | Publication decision |
-|---|---|---|---|
-| 12 Dec — parts 1–3 | S3 object listings and uploads; CloudTrail event history and log delivery; CloudWatch Logs/Insights; metric-filter creation; alarm configuration; SNS topic/subscription; SNS confirmation email; IAM console views | Configuration, event/log inspection, notification subscription confirmation | Retain as candidates. Need original full-resolution images and individual context matching before publication. |
-| 15 Dec — part 1 | CloudTrail trail and data-event settings; IAM role, policies and trust relationship; CloudWatch alarm and log group; metric-filter configuration | Configuration and access-policy review | Retain as candidates. Review policy contents for account IDs and other sensitive identifiers before publication. |
-| 16 Dec — parts 1–2 | Alarm/metric configuration; S3 bucket properties; controlled object deletion and delete status; CloudTrail event history; CloudWatch alarm state/metric; Gmail alert messages | Configuration plus end-to-end alert test evidence | High-priority candidates. The Gmail notification and alarm transition are particularly useful, but must be checked at full resolution and redacted. |
-| 17 Dec — parts 1–2 | AWS Backup jobs, initial AccessDenied failure, backup plan/rule, resource assignment, successful job details, recovery-point and vault screens | Configuration and troubleshooting; later successful backup evidence | Keep the failed job only as optional troubleshooting context. Select successful job/recovery-point screenshots for the main portfolio. |
-| 18 Dec — parts 1–8 | Restore workflow, completed restore job, restored S3 objects and downloaded test file; backup plan and recovery points; AWS CLI/Terraform setup; Terraform formatting/validation, state inspection, imports, plan output; Git work in local folders | Recovery test and Terraform implementation/validation; some intermediate errors | High-priority candidates include successful restore, restored object list/content check, five-resource state list and final no-change plan. Exclude transient errors and duplicate terminal views from the main gallery. |
-| 20 Dec — parts 1–2 | Backup vault/recovery points, backup plan and jobs; Terraform state list; initial credential/MFA errors; successful role identity and successful no-change plan | Current backup verification and Terraform verification; troubleshooting | Keep the successful no-change plan as the final Terraform proof. Exclude credential-error screenshots from the recruiter-facing gallery. |
+| Date / source group | Subjects reviewed | Publication decision |
+|---|---|---|
+| 12 Dec | S3 object listings and uploads; CloudTrail event history and log delivery; CloudWatch Logs/Insights; metric-filter creation; alarm configuration; SNS topic/subscription and confirmation | Historical candidates. No dedicated images from this group are in the final gallery. |
+| 15 Dec | CloudTrail trail and data-event settings; IAM role, policies and trust relationship; CloudWatch alarm and log group; metric-filter configuration | Configuration work retained in the project verification tracker; no dedicated images from this group are in the final gallery. |
+| 16 Dec | Alarm/metric configuration; controlled object deletion; CloudTrail event history; CloudWatch alarm state/metric; Gmail alert messages | Final gallery includes the alarm state, confirmed SNS subscription and received alarm email. |
+| 17 Dec | AWS Backup jobs, initial AccessDenied failure, backup plan/rule, resource assignment, successful job details and recovery-point/vault screens | Final gallery includes the daily rule configuration. The written project record retains the initial failure and subsequent successful jobs. |
+| 18 Dec | Restore workflow, completed restore job, restored S3 objects and downloaded test file; backup plan and recovery points; Terraform setup, imports and plan output | Final gallery includes completed restore, six-object destination, test-file content check, and S3 security settings. |
+| 20 Dec | Backup vault/recovery points, Terraform state list, credential/MFA troubleshooting and successful no-change plan | Final gallery includes the successful no-change plan; transient credential errors were excluded. |
 
-## Recommended final gallery
+## Final published gallery
 
-Use a small, clear set of original screenshots rather than uploading every intermediate screen:
+The gallery contains 12 selected images:
 
-1. IAM role and trust relationship (redacted).
-2. MFA-enabled operator identity (redacted).
-3. S3 versioning enabled.
-4. S3 default encryption enabled.
-5. S3 Block Public Access enabled.
-6. S3 Object Ownership set to BucketOwnerEnforced.
-7. CloudTrail S3 data events configured.
-8. CloudWatch deletion metric filter.
-9. CloudWatch alarm configuration and ALARM state.
-10. SNS subscription confirmed.
-11. Actual SNS deletion-alert email (redacted).
-12. AWS Backup plan/rule summary.
-13. Successful backup job and completed recovery point.
-14. Completed restore job.
-15. Restored object listing and test-file verification.
-16. Terraform state list showing the five imported S3 resources.
-17. Final Terraform plan showing “No changes. Your infrastructure matches the configuration.”
+1. S3 versioning enabled.
+2. S3 default encryption — SSE-S3.
+3. S3 Block Public Access.
+4. S3 object ownership — BucketOwnerEnforced.
+5. AWS Backup daily rule configuration.
+6. SNS email subscription confirmed.
+7. CloudWatch S3 deletion alarm in ALARM state.
+8. SNS/CloudWatch alarm email received.
+9. AWS Backup restore job completed.
+10. Restore destination showing six objects.
+11. Restored test-file content checked.
+12. Terraform plan reporting no changes.
 
-## Do not publish
+See [screenshots/](screenshots/) and the [screenshot evidence ledger](SCREENSHOT_EVIDENCE_LEDGER.csv) for filenames, original source filenames, content descriptions, supported claims and redaction notes.
 
-- Contact sheets or montage images as if they were individual screenshots.
-- Screenshots with visible MFA codes, access keys, session tokens, passwords, secret values, or unredacted personal email details.
-- Screenshots with a misleading filename or a caption claiming more than the image proves.
-- Failed credential/role-assumption attempts as successful Terraform evidence.
-- The early AWS Backup AccessDenied job as the final backup result; if included, label it explicitly as an initial failure followed by successful jobs.
-- Duplicate screenshots that add no new proof.
-- Billing/account screenshots unless they are essential and fully redacted.
+## Publication exclusions and claim boundaries
+
+- Contact sheets and montage images are not published as original screenshots.
+- Screenshots with credentials, access keys, session tokens, passwords, MFA secrets or unnecessary personal/account identifiers must not be published.
+- Failed credential/role-assumption attempts are not represented as successful tests.
+- The initial AWS Backup AccessDenied job is described as an initial failure followed by successful jobs, not as the final backup outcome.
+- The gallery does not include dedicated screenshots for IAM policies, STS role assumption, CloudTrail setup or metric-filter creation. Those items are covered by the written verification tracker.
+- The Block Public Access screenshot shows the overall “Block all public access” control, not each individual toggle.
+- The Terraform screenshot supports a plan-only no-change result; it does not imply that an apply was run.
+- The restore evidence supports completion, a six-object listing and a checked test-file content. It does not claim that every restored object's contents were individually opened.
 
 ## Current conclusion
 
-The conversation archive provides a useful chronological map of the work and identifies strong candidate evidence. However, the available contact sheets are not sufficient to build a professional screenshot gallery. The individual original screenshots must be available in full resolution before final selection, accurate naming, redaction, and upload. Until that is done, the project should be described as implementation and test results documented, with the visual screenshot gallery still pending.
+The curated 12-image gallery is now published. The [project README](../README.md), [verification tracker](../EVIDENCE.md), [evidence index](README.md) and screenshot ledger are the current portfolio references. The historical review above should not be used to describe the gallery as empty or pending.
