@@ -42,7 +42,8 @@ The former versioning and encryption image filenames did not match their actual 
 | End-to-end deletion alert | Controlled deletion moved alarm into ALARM | Tested |
 | Email delivery | Actual SNS email received on 16 December 2026 | Tested |
 
-Retained screenshots: [CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-state.webp) and [actual deletion alert email](evidence/screenshots/deletion-alert-email.webp). The former file called `sns-subscription-evidence.png` was actually an alarm-creation screen, not an SNS subscription confirmation, and was removed.
+The previous screenshot files were removed because their contents did not reliably match their labels. No visual screenshots are currently published for this section.
+
 
 ## 4. AWS Backup and recovery
 
@@ -75,11 +76,8 @@ Retained screenshots: [CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-s
 | Restore destination | `securecloud-restore-test-20261218` | Verified |
 | Restored content | Six objects restored; `backup-test.txt` downloaded and content checked | Tested |
 
-Retained screenshots: [recovery points](evidence/screenshots/s3-backup-recovery-points.webp), [restored object inventory](evidence/screenshots/backup-job-evidence.webp), and [protected resource/last backup](evidence/screenshots/backup-restore-verification.webp).
+The previous screenshot files were removed because their contents did not reliably match their labels. No visual screenshots are currently published for this section.
 
-The file previously named `restore-job-completed.webp` was actually an AWS billing page and was deleted. No billing screenshot is included in the evidence folder.
-
-The initial AccessDenied job is retained in the record for transparency. Later jobs succeeded and the recovery test was successful. The completed restore test does not need to be repeated for documentation.
 
 ## 5. Terraform and GitHub
 
@@ -110,16 +108,10 @@ The recorded checks did not show:
 
 These are explicitly excluded from project capability claims.
 
-## 7. Retained screenshot inventory
+## 7. Screenshot status
 
-| File | Actual content |
-|---|---|
-| [cloudwatch-alarm-state.webp](evidence/screenshots/cloudwatch-alarm-state.webp) | CloudWatch deletion alarm showing ALARM state |
-| [deletion-alert-email.webp](evidence/screenshots/deletion-alert-email.webp) | Actual SNS email notification for the deletion alarm |
-| [s3-backup-recovery-points.webp](evidence/screenshots/s3-backup-recovery-points.webp) | Five completed recovery points in Default vault |
-| [backup-restore-verification.webp](evidence/screenshots/backup-restore-verification.webp) | AWS Backup protected resource and last-backup timestamp |
-| [backup-job-evidence.webp](evidence/screenshots/backup-job-evidence.webp) | Restored S3 bucket object inventory showing six objects |
-| [terraform-no-change-plan.png](evidence/screenshots/terraform-no-change-plan.png) | Successful Terraform no-change plan |
+The screenshot folder is intentionally empty. All previously published screenshot files were removed because filename/content mismatches made them unsuitable as recruiter-facing evidence. New screenshots must be checked individually before publication.
+
 
 ## 8. Final quality and security review
 
@@ -127,10 +119,10 @@ These are explicitly excluded from project capability claims.
 - [x] Deletion alert and email delivery test documented.
 - [x] Backup and restore test documented.
 - [x] Terraform state and no-change plan documented.
-- [x] Screenshot files audited for filename/content mismatches.
+- [x] Previously published screenshot files removed after filename/content mismatch audit.
 - [x] Unrelated billing screenshot removed.
 - [x] Mislabelled or account-identifier-heavy IAM screenshots removed.
-- [ ] Review remaining screenshots for account identifiers and local usernames before broad public sharing.
+- [ ] Capture and verify new screenshots only if reliable originals are available; redact account identifiers and local usernames.
 - [ ] Confirm no credentials, access keys, secret keys, session tokens or MFA secrets are visible. Never publish these.
 - [ ] Review AWS billing and remove only resources that are no longer needed after confirming project requirements.
 - [ ] Final public repository review.
