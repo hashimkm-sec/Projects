@@ -8,11 +8,13 @@ The plan was executed from the original operational Terraform workspace:
 
 `SecureCloud-Terraform/s3`
 
-Command:
+Sanitized command form:
 
 ```powershell
-terraform plan -var="bucket_name=securecloud-backup-2026-633697460237-ap-south-2-an"
+terraform plan -var="bucket_name=<existing-project-bucket-name>"
 ```
+
+The real command used the project's existing bucket name. The account-specific value is intentionally omitted from this public record.
 
 Terraform refreshed all five resources already tracked in the original state:
 
@@ -26,15 +28,15 @@ Terraform reported that the real infrastructure matches the configuration and no
 
 ## Why this matters
 
-This confirms the existing S3 bucket and its four security/configuration components are represented by the Terraform configuration and imported state without proposing infrastructure changes at the time of verification.
+This confirms the existing S3 bucket and its four security/configuration components were represented by the Terraform configuration and imported state without Terraform proposing infrastructure changes at the time of verification.
 
 ## Safety notes
 
 - This was a plan-only operation; no `terraform apply` was run.
 - The original operational state remains the authoritative state.
 - The GitHub publishing directory is a source-code copy, not a second state managing the same AWS resources.
-- AWS credentials and account-specific values must not be committed.
+- Account-specific bucket names, account IDs, credentials and other private values are not included in this written record.
 
-## Evidence
+## Screenshot evidence
 
-The terminal screenshot was captured on 20 December 2026 and records the successful no-change result. The original screenshot is retained in the conversation evidence. A binary screenshot attachment is not included in this Markdown record.
+The terminal screenshot is published as [terraform-no-change-plan.png](screenshots/terraform-no-change-plan.png). It shows the successful no-change plan result. Review the image for any account-specific details before broad public sharing.
