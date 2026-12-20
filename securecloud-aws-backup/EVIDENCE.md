@@ -91,7 +91,7 @@ The previous screenshot files were removed because their contents did not reliab
 | Original workspace plan | Refreshed five resources and returned no changes on 20 Dec 2026 | Verified |
 | Terraform source | Reusable S3 source published under `terraform/s3/` | Published |
 | README and architecture | Published | Published |
-| Screenshot evidence | Six selected image files retained under evidence/screenshots | Published |
+| Screenshot evidence | No original screenshot files currently published; chronological audit index added | Pending |
 
 Plan record: [Terraform no-change plan — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md). The retained terminal image shows the no-change result and also includes the local working path and project bucket identifier; assess whether that level of identifier exposure is acceptable before sharing broadly.
 
