@@ -1,18 +1,18 @@
 # SecureCloud — Evidence and Verification Tracker
 
-This tracker distinguishes configuration, successful tests, and public evidence publication. The screenshot files are stored under [evidence/screenshots](evidence/screenshots/).
+This tracker distinguishes configuration, successful tests, and public evidence publication. The retained screenshot files are stored under [evidence/screenshots](evidence/screenshots/).
 
 ## 1. IAM and access control
 
 | Control / test | Evidence | Status |
 |---|---|---|
-| IAM role `SecureCloud-Backup-Role` | Role and trust relationship reviewed | Configured |
+| IAM role `SecureCloud-Backup-Role` | Role and trust relationship reviewed during project work | Configured |
 | IAM user `securecloud-operator` | Console access and MFA configured | Configured |
 | AssumeRole policy | User permitted to assume the project role | Configured |
 | STS identity and role assumption | Successful CLI identity and AssumeRole operations recorded | Tested |
 | Scoped S3 permissions | Upload/download succeeded; bucket listing denial was observed during earlier least-privilege testing | Tested |
 
-Screenshots: [IAM user](evidence/screenshots/iam-user-and-access-setup.png), [IAM policy](evidence/screenshots/iam-policy-configuration.png), [role policy review](evidence/screenshots/iam-role-policy-review.png).
+The original IAM screenshots were removed from this public evidence folder because they were either incorrectly labelled or exposed account-specific resource identifiers. The configuration and test record above is retained as a project record; it is not represented as a current screenshot gallery.
 
 ## 2. S3 security
 
@@ -25,7 +25,7 @@ Screenshots: [IAM user](evidence/screenshots/iam-user-and-access-setup.png), [IA
 | Block Public Access | All four settings enabled | Verified |
 | Object Ownership | BucketOwnerEnforced; ACLs disabled | Verified |
 
-Screenshots: [versioning](evidence/screenshots/s3-versioning-properties.webp), [encryption](evidence/screenshots/s3-encryption-properties.webp).
+The former versioning and encryption image filenames did not match their actual contents, so those files were removed rather than presented as proof of the wrong setting. The current public screenshot set does not contain dedicated versioning/encryption property screenshots.
 
 ## 3. CloudTrail, CloudWatch and SNS
 
@@ -42,7 +42,7 @@ Screenshots: [versioning](evidence/screenshots/s3-versioning-properties.webp), [
 | End-to-end deletion alert | Controlled deletion moved alarm into ALARM | Tested |
 | Email delivery | Actual SNS email received on 16 December 2026 | Tested |
 
-Screenshots: [SNS subscription](evidence/screenshots/sns-subscription-evidence.png), [CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-state.webp), [deletion alert email](evidence/screenshots/deletion-alert-email.webp).
+Retained screenshots: [CloudWatch alarm](evidence/screenshots/cloudwatch-alarm-state.webp) and [actual deletion alert email](evidence/screenshots/deletion-alert-email.webp). The former file called `sns-subscription-evidence.png` was actually an alarm-creation screen, not an SNS subscription confirmation, and was removed.
 
 ## 4. AWS Backup and recovery
 
@@ -75,7 +75,9 @@ Screenshots: [SNS subscription](evidence/screenshots/sns-subscription-evidence.p
 | Restore destination | `securecloud-restore-test-20261218` | Verified |
 | Restored content | Six objects restored; `backup-test.txt` downloaded and content checked | Tested |
 
-Screenshots: [recovery points](evidence/screenshots/s3-backup-recovery-points.webp), [backup jobs](evidence/screenshots/backup-job-evidence.webp), [restore job](evidence/screenshots/restore-job-completed.webp), [restore verification](evidence/screenshots/backup-restore-verification.webp).
+Retained screenshots: [recovery points](evidence/screenshots/s3-backup-recovery-points.webp), [restored object inventory](evidence/screenshots/backup-job-evidence.webp), and [protected resource/last backup](evidence/screenshots/backup-restore-verification.webp).
+
+The file previously named `restore-job-completed.webp` was actually an AWS billing page and was deleted. No billing screenshot is included in the evidence folder.
 
 The initial AccessDenied job is retained in the record for transparency. Later jobs succeeded and the recovery test was successful. The completed restore test does not need to be repeated for documentation.
 
@@ -91,9 +93,9 @@ The initial AccessDenied job is retained in the record for transparency. Later j
 | Original workspace plan | Refreshed five resources and returned no changes on 20 Dec 2026 | Verified |
 | Terraform source | Reusable S3 source published under `terraform/s3/` | Published |
 | README and architecture | Published | Published |
-| Screenshot evidence | 15 image files present under evidence/screenshots | Published |
+| Screenshot evidence | Six selected image files retained under evidence/screenshots | Published |
 
-Plan record: [Terraform no-change plan — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md).
+Plan record: [Terraform no-change plan — 20 December 2026](evidence/terraform-no-changes-plan-2026-12-20.md). The retained terminal image shows the no-change result and also includes the local working path and project bucket identifier; assess whether that level of identifier exposure is acceptable before sharing broadly.
 
 **State safety:** the original local `SecureCloud-Terraform/s3` workspace is authoritative and contains the imported state. The published GitHub Terraform folder is source-only. Do not initialize a second independent state to manage the same live S3 resources.
 
@@ -108,25 +110,16 @@ The recorded checks did not show:
 
 These are explicitly excluded from project capability claims.
 
-## 7. Screenshot inventory
+## 7. Retained screenshot inventory
 
-| File | Purpose |
+| File | Actual content |
 |---|---|
-| [s3-versioning-properties.webp](evidence/screenshots/s3-versioning-properties.webp) | S3 versioning |
-| [s3-encryption-properties.webp](evidence/screenshots/s3-encryption-properties.webp) | Default encryption |
-| [s3-backup-recovery-points.webp](evidence/screenshots/s3-backup-recovery-points.webp) | Backup vault and recovery points |
-| [iam-user-and-access-setup.png](evidence/screenshots/iam-user-and-access-setup.png) | IAM user and access setup |
-| [iam-policy-configuration.png](evidence/screenshots/iam-policy-configuration.png) | IAM policy |
-| [iam-role-policy-review.png](evidence/screenshots/iam-role-policy-review.png) | Role/policy review |
-| [sns-subscription-evidence.png](evidence/screenshots/sns-subscription-evidence.png) | SNS subscription |
-| [deletion-alert-email.webp](evidence/screenshots/deletion-alert-email.webp) | Actual deletion alert email |
-| [cloudwatch-alarm-state.webp](evidence/screenshots/cloudwatch-alarm-state.webp) | CloudWatch alarm state |
-| [restore-job-completed.webp](evidence/screenshots/restore-job-completed.webp) | Successful restore job |
-| [backup-restore-verification.webp](evidence/screenshots/backup-restore-verification.webp) | Restore verification |
-| [backup-job-evidence.webp](evidence/screenshots/backup-job-evidence.webp) | Backup job history |
-| [terraform-no-change-plan.png](evidence/screenshots/terraform-no-change-plan.png) | Successful no-change plan |
-| [terraform-state-and-validation.webp](evidence/screenshots/terraform-state-and-validation.webp) | Terraform state and validation |
-| [screenshots README](evidence/screenshots/README.md) | Evidence handling and index |
+| [cloudwatch-alarm-state.webp](evidence/screenshots/cloudwatch-alarm-state.webp) | CloudWatch deletion alarm showing ALARM state |
+| [deletion-alert-email.webp](evidence/screenshots/deletion-alert-email.webp) | Actual SNS email notification for the deletion alarm |
+| [s3-backup-recovery-points.webp](evidence/screenshots/s3-backup-recovery-points.webp) | Five completed recovery points in Default vault |
+| [backup-restore-verification.webp](evidence/screenshots/backup-restore-verification.webp) | AWS Backup protected resource and last-backup timestamp |
+| [backup-job-evidence.webp](evidence/screenshots/backup-job-evidence.webp) | Restored S3 bucket object inventory showing six objects |
+| [terraform-no-change-plan.png](evidence/screenshots/terraform-no-change-plan.png) | Successful Terraform no-change plan |
 
 ## 8. Final quality and security review
 
@@ -134,9 +127,10 @@ These are explicitly excluded from project capability claims.
 - [x] Deletion alert and email delivery test documented.
 - [x] Backup and restore test documented.
 - [x] Terraform state and no-change plan documented.
-- [x] Screenshot files committed to GitHub.
-- [x] README and evidence index link to the image files.
-- [ ] Manually inspect each image at full size for exposed account IDs, personal email addresses, account display names or other unnecessary identifiers.
+- [x] Screenshot files audited for filename/content mismatches.
+- [x] Unrelated billing screenshot removed.
+- [x] Mislabelled or account-identifier-heavy IAM screenshots removed.
+- [ ] Review remaining screenshots for account identifiers and local usernames before broad public sharing.
 - [ ] Confirm no credentials, access keys, secret keys, session tokens or MFA secrets are visible. Never publish these.
 - [ ] Review AWS billing and remove only resources that are no longer needed after confirming project requirements.
 - [ ] Final public repository review.
